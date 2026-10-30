@@ -4,144 +4,126 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vishal Banwari · AI &amp; Software Engineer</title>
-  <meta name="description" content="Vishal Banwari. AI engineer and software engineer, MSc Computer Science at RPTU Kaiserslautern, research assistant at DFKI. LLM agents, human-in-the-loop training, and what AI systems cost to run." />
-  <meta name="theme-color" content="#0b0a0d" />
+  <meta name="description" content="Vishal Banwari. AI engineer and software engineer, MSc Computer Science at RPTU Kaiserslautern, research assistant at DFKI. Software systems, LLM agents with evaluation built in, human-in-the-loop training, and what AI systems cost to run." />
+  <meta name="theme-color" content="#0c1311" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=42" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css?v=50" />
 </head>
 <body>
+  <a class="skip" href="#about">Skip to the content</a>
 
-  <!-- ══════════ Loader ══════════ -->
+  <!-- ══════════ Loader: a cairn builds itself ══════════ -->
   <div id="loader" class="loader" aria-hidden="true">
-    <svg class="loader-web" viewBox="0 0 300 300" aria-hidden="true">
-      <g class="web-spokes" fill="none" stroke="currentColor">
-        <line x1="150" y1="150" x2="150" y2="6"/>
-        <line x1="150" y1="150" x2="252" y2="48"/>
-        <line x1="150" y1="150" x2="294" y2="150"/>
-        <line x1="150" y1="150" x2="252" y2="252"/>
-        <line x1="150" y1="150" x2="150" y2="294"/>
-        <line x1="150" y1="150" x2="48" y2="252"/>
-        <line x1="150" y1="150" x2="6" y2="150"/>
-        <line x1="150" y1="150" x2="48" y2="48"/>
-      </g>
-      <g class="web-rings" fill="none" stroke="currentColor">
-        <polygon points="150,42 226,74 258,150 226,226 150,258 74,226 42,150 74,74"/>
-        <polygon points="150,86 195,105 214,150 195,195 150,214 105,195 86,150 105,105"/>
-        <polygon points="150,122 170,130 178,150 170,170 150,178 130,170 122,150 130,130"/>
-      </g>
+    <svg viewBox="0 0 120 120" class="loader-cairn">
+      <ellipse class="ls ls1" cx="60" cy="98" rx="42" ry="12"/>
+      <ellipse class="ls ls2" cx="60" cy="82" rx="32" ry="10"/>
+      <ellipse class="ls ls3" cx="58" cy="68" rx="24" ry="8.5"/>
+      <ellipse class="ls ls4" cx="61" cy="56" rx="17" ry="7"/>
+      <ellipse class="ls ls5" cx="60" cy="46" rx="10" ry="5.5"/>
     </svg>
-    <div class="loader-thread"></div>
-    <svg class="loader-spider" viewBox="0 0 60 60" aria-hidden="true">
-      <g class="spider-legs" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <path d="M23 27 L6 14"/><path d="M23 29 L3 25"/>
-        <path d="M23 32 L6 37"/><path d="M23 34 L10 45"/>
-        <path d="M37 27 L54 14"/><path d="M37 29 L57 25"/>
-        <path d="M37 32 L54 37"/><path d="M37 34 L50 45"/>
-      </g>
-      <ellipse cx="30" cy="35" rx="10" ry="8.5" fill="currentColor"/>
-      <circle cx="30" cy="22" r="6.5" fill="currentColor"/>
-    </svg>
-    <p class="loader-caption">spinning things up</p>
+    <p class="loader-caption">stacking stones</p>
   </div>
 
-  <!-- ══════════ Texture ══════════ -->
-  <div id="halftone" aria-hidden="true"></div>
+  <div id="lantern" aria-hidden="true"></div>
 
   <!-- ══════════ Nav ══════════ -->
-  <nav id="nav" class="nav">
+  <nav id="nav" class="nav" aria-label="Main">
     <a href="#top" class="nav-mark" aria-label="Vishal Banwari, home">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-        <path d="M10 9 L3 3M10 11 L1 9M10 14 L3 17M10 16 L5 21"/>
-        <path d="M14 9 L21 3M14 11 L23 9M14 14 L21 17M14 16 L19 21"/>
-        <ellipse cx="12" cy="14" rx="4" ry="5" fill="currentColor" stroke="none"/>
-        <circle cx="12" cy="7.5" r="3" fill="currentColor" stroke="none"/>
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <ellipse cx="20" cy="33" rx="13" ry="5"/>
+        <ellipse cx="20" cy="25" rx="9.5" ry="4"/>
+        <ellipse cx="19.5" cy="18" rx="6.5" ry="3.4"/>
+        <ellipse cx="20" cy="12" rx="3.8" ry="2.6"/>
       </svg>
-      <span>VB</span>
+      <span>Vishal</span>
     </a>
-
     <div class="nav-links" id="navLinks">
       <a href="#about" class="nav-link">About</a>
       <a href="#work" class="nav-link">Work</a>
       <a href="#research" class="nav-link">Research</a>
-      <a href="#experience" class="nav-link">Experience</a>
-      <a href="#contact" class="nav-link">Contact</a>
+      <a href="#experience" class="nav-link">Path</a>
+      <a href="#stack" class="nav-link">Pack</a>
+      <a href="#contact" class="nav-link">Hello</a>
     </div>
-
     <div class="nav-actions">
-      <button class="theme-toggle" id="themeToggle" aria-label="Switch theme">
-        <span class="theme-name" id="themeName">Night</span>
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch between night and day" title="Night / day">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
       </button>
-      <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false">
-        <span></span><span></span>
-      </button>
+      <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </nav>
 
-  <!-- ══════════ Hero ══════════ -->
-  <header id="top" class="hero">
-    <svg class="hero-web" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width="0.8">
-        <path d="M400 0 L0 400M400 0 L60 400M400 0 L160 400M400 0 L260 400M400 0 L400 400M400 0 L0 300M400 0 L0 200M400 0 L0 100"/>
-        <path d="M400 40 Q300 60 340 160 Q380 260 400 300" />
-        <path d="M400 90 Q250 120 300 230 Q350 330 400 360" />
-        <path d="M400 150 Q290 190 330 290" />
-      </g>
+  <!-- the trail that draws itself as you scroll (wide screens) -->
+  <div class="trail" id="trail" aria-hidden="true">
+    <svg viewBox="0 0 60 1000" preserveAspectRatio="none">
+      <path id="trailBase" class="trail-base" d="M30 0 C 52 80, 8 160, 30 250 S 52 420, 30 500 S 8 660, 30 750 S 52 920, 30 1000"/>
+      <path id="trailDraw" class="trail-draw" d="M30 0 C 52 80, 8 160, 30 250 S 52 420, 30 500 S 8 660, 30 750 S 52 920, 30 1000"/>
     </svg>
+    <span class="trail-dot" id="trailDot"></span>
+  </div>
+
+  <!-- ══════════ Hero: a lake in a pine forest ══════════ -->
+  <header id="top" class="hero">
+    <div class="scene" id="scene" aria-hidden="true">
+      <div class="sky"></div>
+      <div class="stars" id="stars"></div>
+      <div class="celestial"><span class="sun"></span><span class="moon"></span></div>
+      <svg class="ridge ridge-far"  id="ridgeFar"  viewBox="0 0 1440 320" preserveAspectRatio="none"></svg>
+      <svg class="ridge ridge-mid"  id="ridgeMid"  viewBox="0 0 1440 320" preserveAspectRatio="none"></svg>
+      <svg class="ridge ridge-near" id="ridgeNear" viewBox="0 0 1440 320" preserveAspectRatio="none"></svg>
+      <div class="lake" id="lake">
+        <span class="glint"></span>
+        <svg class="swan" viewBox="0 0 60 36"><path d="M8 28c0 4 6 6 16 6s18-2 20-8c-4 1-9 1-13 0 2-4 1-9-2-12 1-3 0-6-2-7-2 0-3 2-3 4 0 3 3 3 3 6-2 2-8 3-13 4-4 1-6 3-6 7z"/><path class="beak" d="M31 7l5 2-5 1z"/></svg>
+      </div>
+      <svg class="shore" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice">
+        <path class="shore-land" d="M0 240V150c120-24 260-30 420-14 140 14 220 6 330-4 160-16 330-8 460 12 100 16 170 8 230 0v96z"/>
+        <g id="grass"></g>
+      </svg>
+      <svg class="reeds" viewBox="0 0 130 170" aria-hidden="true">
+        <path d="M30 170c-4-45-2-85 10-115M52 170c0-55 8-95 24-125M74 170c8-40 24-70 50-90M16 170c-12-32-14-62-5-92"/>
+        <circle class="flower" cx="78" cy="42" r="9"/><circle class="flower-heart" cx="78" cy="42" r="3.6"/>
+      </svg>
+      <svg class="cairn" id="cairn" viewBox="0 0 120 150" tabindex="0" role="button" aria-label="Stack a stone on the cairn">
+        <rect x="0" y="0" width="120" height="150" fill="transparent"/>
+        <g id="cairnStones" transform="translate(60 146)"></g>
+      </svg>
+      <div class="fireflies" id="fireflies"></div>
+    </div>
 
     <div class="hero-inner">
-      <h1 class="hero-name">
-        <span>Vishal</span>
-        <span class="hero-name-accent">Banwari</span>
-      </h1>
-
+      <p class="hero-hello">Hi, I'm</p>
+      <h1 class="hero-name">Vishal<span class="dot">.</span></h1>
       <p class="hero-lede">
-        AI engineer and software engineer. I design AI agents and the systems
-        around them.
+        I build AI agents and the systems around them, and I like to check that they actually work.
       </p>
-
       <div class="hero-foot">
-        <a href="#work" class="btn btn-solid">See the work</a>
-        <a href="#contact" class="btn btn-line">Get in touch</a>
-        <p class="hero-tag">Human in the loop. Code in the wild.</p>
+        <a href="#work" class="btn btn-solid">Follow the trail</a>
+        <a href="#contact" class="btn btn-line">Say hello</a>
       </div>
-
-      <a class="hero-scroll" href="#work">
-        <span class="hero-scroll-arrow" aria-hidden="true">↓</span>
-        Selected work
-      </a>
+      <p class="hero-tag">Human in the loop. Code in the wild.</p>
     </div>
+    <p class="hero-hint" id="cairnHint">psst: the little cairn is clickable</p>
+    <a class="hero-scroll" href="#about" aria-label="Scroll down"><span aria-hidden="true">↓</span></a>
   </header>
 
+  <main>
   <!-- ══════════ About ══════════ -->
   <section id="about" class="section section-about">
     <div class="wrap">
       <div class="sec-head">
-        <span class="sec-kicker">Behind the mask</span>
-        <h2 class="sec-title">Who&nbsp;I&nbsp;am</h2>
-        <span class="sec-rule" aria-hidden="true"></span>
+        <span class="sec-kicker">Base camp</span>
+        <h2 class="sec-title">Who I am</h2>
       </div>
 
       <div class="about-grid">
-        <figure class="about-figure">
-          <button class="about-photo-frame" id="maskFrame" aria-pressed="false"
-                  aria-label="Reveal the photograph behind the print screen">
-            <img src="photo.jpeg" alt="Vishal Banwari outdoors by a lake" class="about-photo" />
-            <span class="about-photo-ink" aria-hidden="true"></span>
-            <span class="about-photo-dots" aria-hidden="true"></span>
-            <svg class="about-photo-web" viewBox="0 0 200 260" preserveAspectRatio="none" aria-hidden="true">
-              <g fill="none" stroke="currentColor" stroke-width="0.7">
-                <path d="M0 0 L200 130M0 0 L150 260M0 0 L200 40M0 0 L60 260M0 0 L200 240M0 0 L0 260M0 0 L200 0"/>
-                <path d="M34 0 Q26 30 0 38"/>
-                <path d="M74 0 Q56 62 0 80"/>
-                <path d="M116 0 Q88 98 0 124"/>
-                <path d="M158 0 Q120 134 0 168"/>
-              </g>
-            </svg>
-            <span class="about-photo-hint" aria-hidden="true">Hover to reveal</span>
-          </button>
-          <figcaption>Kaiserslautern, Germany</figcaption>
+        <figure class="polaroid">
+          <span class="tape" aria-hidden="true"></span>
+          <img src="photo.jpeg" alt="Vishal crouching by a lake in a pine forest, smiling, with the sun sparkling on the water" />
+          <figcaption>A good day by the lake</figcaption>
         </figure>
 
         <div class="about-prose">
@@ -152,10 +134,10 @@
           </p>
           <p>
             I'm finishing an MSc in Computer Science at RPTU Kaiserslautern,
-            specialising in Intelligent Systems, and I'm back at DFKI as a
-            research assistant. Before that I spent six months at ABB, applying
-            LLMs to industrial fault diagnosis and building retrieval pipelines
-            over machine logs.
+            specialising in Intelligent Systems (thesis graded 1.0), and I'm back at
+            DFKI as a research assistant. Before that I spent six months at ABB,
+            where I owned retrieval, LLM extraction and evaluation for two
+            agentic diagnostic tools that engineers now use every day.
           </p>
           <p>
             The engineering years are the part I'd keep. Shipping software to
@@ -166,54 +148,64 @@
             the demo.
           </p>
           <p>
-            My published work covers the energy footprint of LLM APIs and web
-            agents, and <em>HILL</em>, a framework that lets a person reshape a
-            model's latent space during training instead of only judging the
-            output afterwards.
+            My papers cover the energy cost of LLM APIs and web agents, <em>HILL</em>,
+            a framework that lets a person reshape a model's latent space during
+            training instead of only judging the output afterwards, and
+            <em>PACE-HAR</em>, my first-author paper on adding new sensor domains to
+            a model without disturbing what it already learned.
           </p>
+        </div>
 
-          <dl class="facts">
-            <div><dt>Based in</dt><dd>Kaiserslautern, Germany</dd></div>
-            <div><dt>Now</dt><dd>Research Assistant, DFKI</dd></div>
-            <div><dt>Studying</dt><dd>MSc Computer Science, RPTU</dd></div>
-            <div><dt>Focus</dt><dd>Human-AI interaction · LLM agents · Sustainable ML</dd></div>
-          </dl>
+        <div class="signpost" aria-label="At a glance">
+          <span class="post" aria-hidden="true"></span>
+          <p class="sign sign-l"><b>Based in</b><span>Kaiserslautern, Germany</span></p>
+          <p class="sign sign-r"><b>Right now</b><span>Research Assistant, DFKI</span></p>
+          <p class="sign sign-l"><b>Studying</b><span>MSc Computer Science, RPTU</span></p>
+          <p class="sign sign-r"><b>Focus</b><span>Software systems · LLM agents · evaluation · human-AI interaction</span></p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ══════════ Work / Case studies ══════════ -->
+  <!-- ══════════ Work ══════════ -->
   <section id="work" class="section section-work">
     <div class="wrap">
       <div class="sec-head">
-        <h2 class="sec-title">Selected&nbsp;work</h2>
-        <span class="sec-rule" aria-hidden="true"></span>
+        <span class="sec-kicker">Waypoints</span>
+        <h2 class="sec-title">Selected work</h2>
         <p class="sec-note">Five in enough detail to judge, including the parts that did not work first time.</p>
       </div>
 
       <!-- ── Case 01 ── -->
-      <article class="case reveal">
+      <article class="case reveal" id="grid-copilot">
         <header class="case-head">
-          <span class="case-no">Issue No. 01</span>
+          <span class="case-no">Waypoint 01</span>
           <h3 class="case-title">Grid Copilot</h3>
           <p class="case-hook">
             An anomaly detector tells you something broke. This one tells you
-            why, and cites its evidence.
+            why, cites its evidence, and leaves the decision to a named engineer.
           </p>
         </header>
 
-        <figure class="case-demo case-demo--tall">
-          <a class="case-demo-frame" href="media/grid-copilot-dashboard.webp"
-             target="_blank" rel="noopener" aria-label="Open the full Grid Copilot dashboard screenshot">
-            <img class="case-demo-media" src="media/grid-copilot-dashboard.webp"
-                 width="1800" height="2107" loading="lazy" decoding="async"
-                 alt="The Grid Copilot dashboard: telemetry sparklines for turbine_1 with bearing_temp_c and vibration_mm_s flagged as faults, a ten-step investigation timeline calling query_telemetry, retrieve_docs and recall_incident, a cited incident report concluding a degrading rolling-element bearing at 85% confidence and matching ground truth, and the HAI detector benchmark table." />
-          </a>
+        <figure class="case-demo">
+          <div class="case-panels">
+            <a class="case-demo-frame" href="https://vishalbanwari.tech/grid-copilot/" target="_blank" rel="noopener" aria-label="Open the live Grid Copilot demo">
+              <img class="case-demo-media" src="media/grid-copilot-grid.webp"
+                   width="1440" height="900" loading="lazy" decoding="async"
+                   alt="The fleet view: a fictional regional network of five substations and nine transformers, with counts of alarms awaiting review and one substation marked data untrusted." />
+              <span class="panel-tag">The fleet</span>
+            </a>
+            <a class="case-demo-frame" href="https://vishalbanwari.tech/grid-copilot/?asset=TR-04" target="_blank" rel="noopener" aria-label="Open one transformer in the live Grid Copilot demo">
+              <img class="case-demo-media" src="media/grid-copilot-transformer.webp"
+                   width="1440" height="900" loading="lazy" decoding="async"
+                   alt="One transformer: health index, age, insulation life used, tap-changer service date, its components with condition scores, and each sensor graded trusted or flagged." />
+              <span class="panel-tag">One transformer</span>
+            </a>
+          </div>
           <figcaption>
-            <b>Dashboard</b>
-            <span>Telemetry, the investigation timeline, and a report where every claim is cited.</span>
-            <a class="case-demo-full" href="media/grid-copilot-dashboard.webp" target="_blank" rel="noopener">Full size ↗</a>
+            <b>Live demo</b>
+            <span>A fictional network on real load profiles, with a dashboard at every level from grid to sensor. The demo replays a recorded run of the offline mock agent. <a class="inline" href="media/grid-copilot-dashboard.webp" target="_blank" rel="noopener">The earlier HAI benchmark dashboard</a> is here too.</span>
+            <a class="case-demo-full" href="https://vishalbanwari.tech/grid-copilot/" target="_blank" rel="noopener">Open ↗</a>
           </figcaption>
         </figure>
 
@@ -223,35 +215,46 @@
               <h4>Problem</h4>
               <p>
                 Detection on grid telemetry stops at the alert. An operator still
-                has to reconstruct what happened from raw signals, equipment
-                manuals, and whatever they remember about that asset.
+                has to work out what happened from raw signals, equipment manuals
+                and whatever they remember about that asset, and then somebody has
+                to own the decision.
               </p>
             </div>
             <div class="case-block">
               <h4>Approach</h4>
               <p>
-                A streaming detector flags the anomaly. An agent then investigates
-                it, pulling evidence from the telemetry window, from equipment and
-                protocol documentation, and from memory of prior incidents on the
-                same asset, and writes a root-cause report where every claim is
-                cited. It runs entirely on public data (the HAI ICS dataset), and
-                reuses <em>Cortex</em> for orchestration and <em>mnemos</em> for
+                A streaming detector flags the anomaly. An agent investigates it,
+                pulling evidence from the telemetry window, the equipment and
+                protocol documentation, and memory of earlier incidents on the same
+                asset, and writes a root-cause report where every claim is cited.
+                It reuses <em>Cortex</em> for orchestration and <em>mnemos</em> for
                 per-asset memory.
+              </p>
+              <p>
+                The newer half is a simulated transformer fleet: a digital twin from
+                grid down to sensor, a health index and risk ranking, and alarm
+                investigations that end in a proposal. A named engineer accepts,
+                overrides or defers it, and every decision goes into a hash-chained
+                log. Sensor data is graded before any agent reasons about it, so a
+                frozen sensor is marked untrusted instead of being explained. When
+                the same override repeats on three or more transformers, it becomes
+                a change request that a person reviews. It never changes the shared
+                logic quietly.
               </p>
             </div>
             <div class="case-block">
               <h4>Result</h4>
               <p>
-                A multivariate autoencoder, trained on HAI's dedicated
-                attack-free file rather than a prefix of the test file, takes
-                point-adjusted F1 from 0.57 to 0.70 at full recall. The harness
-                also reports the stricter per-timestep score, where the same
-                change matters more (0.26 to 0.58), and the precision-recall
-                curve behind that single operating point, because which point is
-                right is a product decision about how many false alarms a
-                maintenance lead will tolerate per caught attack. Recall holds at
-                87% across all 118 labelled attack intervals in HAI's five test
-                files, not just the friendlier one.
+                On the public HAI industrial-security dataset, a multivariate
+                autoencoder, trained on HAI's dedicated attack-free file rather than
+                a prefix of the test file, takes point-adjusted F1 from 0.57 to 0.70
+                at full recall. The harness also reports the stricter per-timestep
+                score, where the same change matters more (0.26 to 0.58), and the
+                precision-recall curve behind that single operating point, because
+                which point is right is a product decision about how many false
+                alarms a maintenance lead will tolerate per caught attack. Recall
+                holds at 87% across all 118 labelled attack intervals in HAI's five
+                test files, not just the friendlier one.
               </p>
             </div>
           </div>
@@ -274,94 +277,20 @@
             <dl class="case-meta">
               <div><dt>Year</dt><dd>2026</dd></div>
               <div><dt>Domain</dt><dd>Agents</dd></div>
-              <div><dt>Stack</dt><dd>Python · PyTorch · FastAPI · React</dd></div>
+              <div><dt>Stack</dt><dd>Python · PyTorch · FastAPI · React · Langfuse</dd></div>
             </dl>
+            <div class="case-links">
+            <a class="case-link" href="https://vishalbanwari.tech/grid-copilot/" target="_blank" rel="noopener">Live demo<span aria-hidden="true">↗</span></a>
             <a class="case-link" href="https://github.com/vishalbanwari26/grid-copilot" target="_blank" rel="noopener">Source<span aria-hidden="true">↗</span></a>
+            </div>
           </aside>
         </div>
       </article>
 
       <!-- ── Case 02 ── -->
-      <article class="case reveal">
+      <article class="case reveal" id="mnemos">
         <header class="case-head">
-          <span class="case-no">Issue No. 02</span>
-          <h3 class="case-title">Due Diligence</h3>
-          <p class="case-hook">
-            Document intelligence for supply-chain compliance, and a reminder
-            that the boring baseline sometimes wins.
-          </p>
-        </header>
-
-        <div class="case-body">
-          <div class="case-blocks">
-            <div class="case-block">
-              <h4>Problem</h4>
-              <p>
-                Supply-chain compliance runs on documents. Supplier reports,
-                sustainability certificates, audit findings, in two languages,
-                where the same supplier turns up under several spellings. You have
-                to resolve all of that before you can answer a question as simple
-                as which suppliers have expired certifications.
-              </p>
-            </div>
-            <div class="case-block">
-              <h4>Approach</h4>
-              <p>
-                Six components, each a standalone runnable slice rather than one
-                big-bang integration at the end: corpus generation, LLM structured
-                extraction with Pydantic schemas and forced tool-calling,
-                transformer NER plus entity resolution, a risk classifier, RAG
-                search, and a FastAPI service with observability and Docker.
-                Everything runs on synthetic data by design. 45 suppliers, 139
-                English and German documents, with name variants and near
-                duplicates deliberately seeded, because the whole point of entity
-                resolution is having something ambiguous to resolve.
-              </p>
-            </div>
-            <div class="case-block">
-              <h4>Result</h4>
-              <p>
-                139 of 139 documents extracted, with retry handling for malformed
-                output. RAG search 5/5 on a ground-truth-checked eval set. The
-                classifier milestone is the one worth reading: TF-IDF and logistic
-                regression scored 85.2%, the few-shot LLM 81.5%. Two milestones
-                shipped a first version that looked fine and was quietly wrong. A
-                blocking bug silently fragmented 30 of 45 suppliers, and a few-shot
-                classifier never saw a labelled certificate example. Both turned up
-                by checking against ground truth instead of eyeballing the output.
-              </p>
-            </div>
-          </div>
-
-          <aside class="case-side">
-            <div class="metric">
-              <span class="metric-val">85.2<span style="font-size:.5em">%</span></span>
-              <span class="metric-cap">TF-IDF + logistic regression<br /><span>few-shot LLM: 81.5%</span></span>
-            </div>
-            <div class="lesson">
-              <h4>What it taught me</h4>
-              <p>
-                Few-shot accuracy turns on exemplar coverage, not exemplar count.
-                The same six examples, redistributed across document types, moved
-                accuracy from 70.4% to 81.5%. And a cheap model that handles
-                schema-constrained extraction fine was unreliable at comparative
-                reasoning under distractor pressure.
-              </p>
-            </div>
-            <dl class="case-meta">
-              <div><dt>Year</dt><dd>2026</dd></div>
-              <div><dt>Domain</dt><dd>Document intelligence</dd></div>
-              <div><dt>Stack</dt><dd>Python · spaCy · scikit-learn · ChromaDB · FastAPI · Docker</dd></div>
-            </dl>
-            <a class="case-link" href="https://github.com/vishalbanwari26/duediligence" target="_blank" rel="noopener">Source<span aria-hidden="true">↗</span></a>
-          </aside>
-        </div>
-      </article>
-
-      <!-- ── Case 03 ── -->
-      <article class="case reveal">
-        <header class="case-head">
-          <span class="case-no">Issue No. 03</span>
+          <span class="case-no">Waypoint 02</span>
           <h3 class="case-title">mnemos</h3>
           <p class="case-hook">
             Persistent memory for LLM agents, including the unglamorous half:
@@ -379,8 +308,8 @@
             </video>
           </div>
           <figcaption>
-            <b>Live demo</b>
-            <span>The memory browser on its forgotten tab, showing a low-confidence fact struck through rather than silently dropped.</span>
+            <b>Recording</b>
+            <span>The memory browser on its forgotten tab, showing a low-confidence fact struck through rather than silently dropped. A live version with a fictional user is at the link below.</span>
           </figcaption>
         </figure>
 
@@ -401,155 +330,213 @@
                 similarity and recency strategy per user, and a reflection engine
                 that merges, decays and forgets stale facts, with every step
                 written to an audit trail. Three storage backends
-                (Postgres/pgvector, Qdrant, Neo4j) sit behind one interface.
+                (Postgres/pgvector, Qdrant, Neo4j) sit behind one interface. It also
+                runs as an MCP server, so tools like Claude Code can remember and
+                recall across sessions. I use it that way myself.
               </p>
             </div>
             <div class="case-block">
               <h4>Result</h4>
               <p>
-                A FastAPI backend and a React dashboard, plus a benchmark that
+                A FastAPI backend, a React dashboard, and a benchmark that
                 measures recall over simulated time rather than over one impressive
-                session.
+                session. In a with-and-without test on ten realistic questions, the
+                share answered correctly went from 40% to 100% once memory was on,
+                with a retrieval hit rate of 100%. It is listed in the
+                awesome-mcp-servers collection.
               </p>
             </div>
           </div>
 
           <aside class="case-side">
+            <div class="metric">
+              <span class="metric-val">100<span style="font-size:.5em">%</span></span>
+              <span class="metric-cap">Answered correctly with memory<br /><span>from 40% without · ten questions</span></span>
+            </div>
             <blockquote class="pull">
               Recall measured over simulated time, not demo time.
             </blockquote>
             <dl class="case-meta">
               <div><dt>Year</dt><dd>2026</dd></div>
               <div><dt>Domain</dt><dd>Agents</dd></div>
-              <div><dt>Stack</dt><dd>Python · FastAPI · React · Postgres · Neo4j</dd></div>
+              <div><dt>Stack</dt><dd>Python · FastAPI · React · Postgres · Neo4j · MCP</dd></div>
             </dl>
+            <div class="case-links">
+            <a class="case-link" href="https://vishalbanwari.tech/mnemos/" target="_blank" rel="noopener">Live demo<span aria-hidden="true">↗</span></a>
             <a class="case-link" href="https://github.com/vishalbanwari26/mnemos" target="_blank" rel="noopener">Source<span aria-hidden="true">↗</span></a>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <!-- ── Case 03 ── -->
+      <article class="case reveal" id="ai-ledger">
+        <header class="case-head">
+          <span class="case-no">Waypoint 03</span>
+          <h3 class="case-title">AI Ledger</h3>
+          <p class="case-hook">
+            Most AI spend reports show what was spent. This one asks whether it
+            paid off, and says so when the data cannot tell.
+          </p>
+        </header>
+
+        <div class="case-body">
+          <div class="case-blocks">
+            <div class="case-block">
+              <h4>Problem</h4>
+              <p>
+                Companies pay for AI seats and tokens and are asked whether it
+                works. An honest answer needs cost joined with outcomes, a fair
+                comparison against people who did not adopt it, and a clear line
+                between what was measured and what was assumed.
+              </p>
+            </div>
+            <div class="case-block">
+              <h4>Approach</h4>
+              <p>
+                It joins per-employee AI cost with outcome data, compares each
+                person with their own earlier months, and subtracts what happened
+                to people who never adopted. Every return comes with a 95% range,
+                and a department whose range includes zero is labelled uncertain:
+                &ldquo;review&rdquo;, never &ldquo;restrict&rdquo;. It then simulates four budget policies on
+                the same data. Questions go to NVIDIA Nemotron on Nebius Token
+                Factory, as a tool-calling agent that calls the app's own maths and
+                never sees raw rows.
+              </p>
+            </div>
+            <div class="case-block">
+              <h4>Result</h4>
+              <p>
+                The demo runs entirely in the browser, with Python compiled to
+                WebAssembly, so there is no server to keep alive. Ask a question
+                with your own Token Factory key, or read answers recorded from
+                Nemotron 3 Ultra. An Evidence tab compares the estimate with nine
+                published studies, and every value says where it comes from:
+                measured, estimated, assumed or judgement. Built for the Nebius
+                and NVIDIA hackathon.
+              </p>
+            </div>
+          </div>
+
+          <aside class="case-side">
+            <div class="metric">
+              <span class="metric-val">180</span>
+              <span class="metric-cap">Assumption scenarios<br /><span>each decision is re-run in</span></span>
+            </div>
+            <div class="lesson">
+              <h4>A rule I did not bend</h4>
+              <p>
+                Results are shown for groups of ten or more. Nobody is named or
+                ranked, and a test fails if blaming words or employee IDs reach
+                the output.
+              </p>
+            </div>
+            <dl class="case-meta">
+              <div><dt>Year</dt><dd>2026</dd></div>
+              <div><dt>Domain</dt><dd>Applied AI</dd></div>
+              <div><dt>Stack</dt><dd>Python · NVIDIA Nemotron · Nebius Token Factory</dd></div>
+            </dl>
+            <div class="case-links">
+            <a class="case-link" href="https://vishalbanwari.tech/ai-ledger/" target="_blank" rel="noopener">Live demo<span aria-hidden="true">↗</span></a>
+            <a class="case-link" href="https://github.com/vishalbanwari26/ai-ledger" target="_blank" rel="noopener">Source<span aria-hidden="true">↗</span></a>
+            </div>
           </aside>
         </div>
       </article>
 
       <!-- ── Case 04 ── -->
-      <article class="case reveal">
+      <article class="case reveal" id="voice-coach">
         <header class="case-head">
-          <span class="case-no">Issue No. 04</span>
-          <h3 class="case-title">memlens</h3>
+          <span class="case-no">Waypoint 04</span>
+          <h3 class="case-title">voice-coach</h3>
           <p class="case-hook">
-            Every memory tool tells you what it retrieved. None of them tell you
-            what it threw away.
+            A mock interviewer and a German tutor I can talk to like a phone
+            call, and talk over.
           </p>
         </header>
-
-        <figure class="case-demo">
-          <div class="case-demo-frame">
-            <video class="case-demo-media" width="1200" height="560"
-                   muted loop playsinline preload="none"
-                   poster="media/memlens-poster.jpg"
-                   aria-label="Screen recording of memlens tracing a mem0-backed query, showing two included memories with their semantic, BM25 and entity-boost scores and two excluded memories that fell below the similarity threshold">
-              <source src="media/memlens-demo.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <figcaption>
-            <b>Live demo</b>
-            <span>A mem0-backed trace. The two excluded memories, below the 0.1 similarity threshold, are exactly the candidates mem0's own search() would have returned nothing about.</span>
-          </figcaption>
-        </figure>
 
         <div class="case-body">
           <div class="case-blocks">
             <div class="case-block">
               <h4>Problem</h4>
               <p>
-                Ask any memory system for relevant memories and you get a list
-                and nothing else. No scores, no record of what was considered and
-                dropped, and so no way to tell a silent miss, where the memory
-                existed but scored too low, from a memory that was never stored.
-                Debugging a memory-driven bug is guesswork.
+                Practising interviews and German out loud is hard to do alone.
+                Record-and-review tools give feedback afterwards, and the speech
+                models I tried kept misunderstanding my accent.
               </p>
             </div>
             <div class="case-block">
               <h4>Approach</h4>
               <p>
-                memlens retrieves nothing itself. It wraps a backend's own
-                retrieval call and reports the scores that backend actually
-                computed, so the numbers are real rather than re-estimated. An
-                adapter is any object with a name and an async
-                <em>trace()</em> method, no inheritance required. The awkward case
-                was mem0, whose public <em>search()</em> only returns candidates
-                that already cleared its threshold: the adapter calls its internal
-                vector-store search and reapplies the threshold itself to recover
-                the ones thrown away.
+                A web app with no server of its own. The browser streams audio both
+                ways to Gemini Live, so you can interrupt the AI and it stops. Each
+                answer also goes to Whisper for an accurate transcript, and a
+                setting lets Whisper do the listening for accented speech: the phone
+                detects when I speak, Whisper writes it down, and the model answers
+                from that text. A text model writes the report at the end, with
+                scores and fixes for interviews, and corrections and new words for
+                German. Repeat mistakes are fed back into the next session.
               </p>
             </div>
             <div class="case-block">
               <h4>Result</h4>
               <p>
-                Three backends behind one interface: mnemos, mem0, and raw
-                Postgres with pgvector, which is not a memory framework at all and
-                is ranked by pgvector's own cosine-distance operator. A terminal
-                viewer renders any saved trace, so a capture can be read without
-                writing code against it.
+                It installs on an Android phone straight from the browser. Keys,
+                past sessions and German mistakes stay on the phone, and the hosting
+                is a static page. Whisper listening adds roughly half a second to a
+                second to each reply, which is the price of being understood.
               </p>
             </div>
           </div>
 
           <aside class="case-side">
-            <blockquote class="pull">
-              The scores are the backend's own, not re-estimated.
-            </blockquote>
+            <div class="metric">
+              <span class="metric-val">0.5<span style="font-size:.5em">s</span></span>
+              <span class="metric-cap">From talking over it to silence<br /><span>measured in a test</span></span>
+            </div>
+            <div class="lesson">
+              <h4>What it taught me</h4>
+              <p>
+                The first transcript I trusted was the live model's own, and in a
+                test it wrote my employer's name wrong. Checking it against Whisper
+                on the same audio is what led to the listening mode.
+              </p>
+            </div>
             <dl class="case-meta">
               <div><dt>Year</dt><dd>2026</dd></div>
-              <div><dt>Domain</dt><dd>Agent tooling</dd></div>
-              <div><dt>Stack</dt><dd>Python · mem0 · pgvector · Postgres</dd></div>
+              <div><dt>Domain</dt><dd>Personal AI</dd></div>
+              <div><dt>Stack</dt><dd>JavaScript · Gemini Live · Whisper · Groq</dd></div>
             </dl>
-            <a class="case-link" href="https://github.com/vishalbanwari26/memlens" target="_blank" rel="noopener">Source<span aria-hidden="true">↗</span></a>
+            <div class="case-links">
+            <a class="case-link" href="https://vishalbanwari.tech/voice-coach/" target="_blank" rel="noopener">Open the app<span aria-hidden="true">↗</span></a>
+            <a class="case-link" href="https://github.com/vishalbanwari26/voice-coach" target="_blank" rel="noopener">Source<span aria-hidden="true">↗</span></a>
+            </div>
           </aside>
         </div>
       </article>
 
       <!-- ── Case 05 ── -->
-      <article class="case reveal">
+      <article class="case reveal" id="po-triage">
         <header class="case-head">
-          <span class="case-no">Issue No. 05</span>
-          <h3 class="case-title">Cortex</h3>
+          <span class="case-no">Waypoint 05</span>
+          <h3 class="case-title">po-triage</h3>
           <p class="case-hook">
-            A cognitive loop for embodied agents that keeps going when a step
-            fails.
+            The question is not whether the AI is accurate. It is how many lines
+            can be committed without a person, and how often one of those is wrong.
           </p>
         </header>
 
         <figure class="case-demo">
-          <div class="case-panels">
-            <div class="case-demo-frame">
-              <img class="case-demo-media" src="media/cortex-scene-before.webp"
-                   width="1024" height="768" loading="lazy" decoding="async"
-                   alt="The scene before the run: a cupboard against the wall, and a table holding a plate and a red mug, each labelled by the vision model." />
-              <span class="panel-tag">Before</span>
-            </div>
-            <div class="case-demo-frame">
-              <img class="case-demo-media" src="media/cortex-scene-after.webp"
-                   width="1024" height="768" loading="lazy" decoding="async"
-                   alt="The scene after the run, marked GOAL ACHIEVED: the red mug is now on the cupboard shelf, with a line tracing its path from the table." />
-              <span class="panel-tag">After</span>
-            </div>
-          </div>
+          <a class="case-demo-frame" href="media/po-triage-review.webp"
+             target="_blank" rel="noopener" aria-label="Open the full review screen screenshot">
+            <img class="case-demo-media" src="media/po-triage-review.webp"
+                 width="1280" height="720" loading="lazy" decoding="async"
+                 alt="The review screen for a German purchase-order email. The original email is on the left with one line highlighted; on the right the parsed lines, where the flagged line shows no match with four candidate products, two of them blue fittings in 8 mm and 10 mm that score the same. Commit is disabled until the line has a decision." />
+          </a>
           <figcaption>
-            <b>The task</b>
-            <span>Put the red mug in the cupboard. The vision model labels what it sees, and the run ends with the mug moved and the goal checked.</span>
-          </figcaption>
-        </figure>
-
-        <figure class="case-demo">
-          <div class="case-demo-frame">
-            <video class="case-demo-media" width="1630" height="970"
-                   muted loop playsinline preload="none"
-                   poster="media/cortex-poster.jpg"
-                   aria-label="Screen recording of the Cortex cognitive loop replanning after a failed grasp">
-              <source src="media/cortex-demo.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <figcaption>
-            <b>Live demo</b>
-            <span>Getting there is the interesting part. The grasp fails because the robot is at the dock and the mug is on the table, so the loop replans with a navigate step and carries on.</span>
+            <b>Review screen</b>
+            <span>Two blue fittings in different sizes score the same, so the line goes to a person instead of being committed.</span>
+            <a class="case-demo-full" href="media/po-triage-review.webp" target="_blank" rel="noopener">Full size ↗</a>
           </figcaption>
         </figure>
 
@@ -558,46 +545,63 @@
             <div class="case-block">
               <h4>Problem</h4>
               <p>
-                Getting from a natural-language goal to a physical action is the
-                easy demo. Recovering when step four fails is the actual problem.
+                Customers send purchase orders as free-text emails, including in
+                German, and someone types each line into the ERP. A wrong line that
+                reaches the customer costs far more than one somebody glanced at.
               </p>
             </div>
             <div class="case-block">
               <h4>Approach</h4>
               <p>
-                The loop perceives a scene with a vision-language model, breaks the
-                goal into a multi-step plan, dispatches each step through a modular
-                skill registry, and re-plans in real time when a step fails.
+                Matching is a cascade: exact and normalised part codes first, then
+                fuzzy matching, and a model only inside the genuinely ambiguous
+                band. Each line ends in one of three outcomes: committed, sent to a
+                review queue, or no match. There is a review screen with the email
+                beside the parsed lines, and the commit threshold is a screen that
+                shows the automation rate and the error rate side by side, because
+                someone in operations owns that trade-off.
               </p>
             </div>
             <div class="case-block">
               <h4>Result</h4>
               <p>
-                Provider-agnostic by construction. The same loop runs on Groq, on
-                Anthropic, or on a deterministic mock with no code changes, which is
-                also what makes it testable.
+                On eight labelled emails, 88% of lines commit without a person and
+                none of them are wrong. At order level it is 75%, because an order is
+                only right if every line in it is. I report both, since the customer
+                only ever sees the order.
               </p>
             </div>
           </div>
 
           <aside class="case-side">
-            <blockquote class="pull">
-              Three providers, one loop, zero code changes.
-            </blockquote>
+            <div class="metric">
+              <span class="metric-val">88<span style="font-size:.5em">%</span></span>
+              <span class="metric-cap">Of lines commit unattended, none wrong<br /><span>from 56% · 75% at order level</span></span>
+            </div>
+            <div class="lesson">
+              <h4>What the scores missed</h4>
+              <p>
+                Building the review screen found a bug the metrics had absorbed: a
+                quantity the parser could see but refused to read. Match accuracy
+                was unaffected, so the evaluation never complained. Some failures
+                only show when you look at one record the way a user would.
+              </p>
+            </div>
             <dl class="case-meta">
-              <div><dt>Year</dt><dd>2025</dd></div>
-              <div><dt>Domain</dt><dd>Agents</dd></div>
-              <div><dt>Stack</dt><dd>Python · Vision-language models · Groq</dd></div>
+              <div><dt>Year</dt><dd>2026</dd></div>
+              <div><dt>Domain</dt><dd>Workflow automation</dd></div>
+              <div><dt>Stack</dt><dd>Python · FastAPI · Next.js · TypeScript</dd></div>
             </dl>
-            <a class="case-link" href="https://github.com/vishalbanwari26/cortex" target="_blank" rel="noopener">Source<span aria-hidden="true">↗</span></a>
+            <div class="case-links">
+            <a class="case-link" href="https://github.com/vishalbanwari26/po-triage" target="_blank" rel="noopener">Source<span aria-hidden="true">↗</span></a>
+            </div>
           </aside>
         </div>
       </article>
 
 
-      <!-- ── Index of the rest ── -->
       <div class="archive reveal">
-        <h3 class="archive-head">Back issues</h3>
+        <h3 class="archive-head">Other things I've built along the way</h3>
         <ul class="archive-list" id="archiveList"></ul>
       </div>
     </div>
@@ -607,11 +611,26 @@
   <section id="research" class="section section-research">
     <div class="wrap">
       <div class="sec-head">
+        <span class="sec-kicker">Field notes</span>
         <h2 class="sec-title">Research</h2>
-        <span class="sec-rule" aria-hidden="true"></span>
       </div>
 
       <ol class="papers">
+        <li class="paper reveal">
+          <div class="paper-venue"><span>iWOAR</span> 2026 · Conference · first author</div>
+          <h3 class="paper-title">
+            <a href="https://iwoar.org/2026/downloads/iWOAR_2026_paper_5262.pdf" target="_blank" rel="noopener">
+              PACE-HAR: Partitioned Adapter-Based Capacity Extension for Interference-Free Cross-Dataset Wearable Models
+            </a>
+          </h3>
+          <p class="paper-note">
+            How to add a new sensor setup to a wearable model without disturbing
+            what it already represents. Earlier domains are preserved exactly across
+            five datasets, and the paper says plainly what its numbers do not support.
+          </p>
+          <p class="paper-tags">Continual learning · VQ-VAE · Wearable sensing</p>
+        </li>
+
         <li class="paper reveal">
           <div class="paper-venue"><span>PerCom</span> 2026 · Conference</div>
           <h3 class="paper-title">
@@ -636,7 +655,8 @@
           <p class="paper-note">
             Human in the Latent Loop. Lets a person reshape latent representations
             during training through a distillation-inspired objective, rather than
-            only correcting the model's outputs afterwards.
+            only correcting the model's outputs afterwards. I helped run the user
+            study behind it.
           </p>
           <p class="paper-tags">Human-in-the-loop · Latent space · Distillation</p>
         </li>
@@ -654,7 +674,6 @@
           </p>
           <p class="paper-tags">Web agents · CO₂ · Sustainability</p>
         </li>
-
       </ol>
     </div>
   </section>
@@ -663,8 +682,8 @@
   <section id="experience" class="section section-exp">
     <div class="wrap">
       <div class="sec-head">
+        <span class="sec-kicker">The path so far</span>
         <h2 class="sec-title">Experience</h2>
-        <span class="sec-rule" aria-hidden="true"></span>
       </div>
 
       <ol class="roles">
@@ -676,7 +695,9 @@
             </h3>
             <p class="role-where">Kaiserslautern, Germany</p>
             <ul>
-              <li>Back on human-in-the-loop learning and the energy cost of LLM systems.</li>
+              <li>An evaluation harness that benchmarks autonomous agents on success, latency and cost.</li>
+              <li>Helped run the HILL user study, with 14 participants.</li>
+              <li>First author of PACE-HAR, on adding sensor domains to a model without changing what it learned.</li>
             </ul>
           </div>
         </li>
@@ -689,9 +710,9 @@
             </h3>
             <p class="role-where">Mannheim, Germany</p>
             <ul>
-              <li>Root-cause analysis over machine logs using LLMs.</li>
-              <li>Retrieval pipelines and internal tooling for log intelligence.</li>
-              <li>Applied LLM reasoning to industrial fault-diagnosis workflows.</li>
+              <li>Owned retrieval, LLM structured extraction and evaluation for two agentic diagnostic tools, now in daily use.</li>
+              <li>Unified logs from around six formats into one structured record.</li>
+              <li>Ran the experiment that replaced whole-document prompts with similarity search: faster at the same quality, and the team adopted it.</li>
             </ul>
           </div>
         </li>
@@ -718,9 +739,9 @@
             <h3>Senior Engineer <span class="at">·</span> Rugged Monitoring</h3>
             <p class="role-where">Hyderabad, India</p>
             <ul>
-              <li>Full-stack product work in Angular and .NET Core.</li>
-              <li>Industrial monitoring dashboards, design through delivery.</li>
-              <li>Led backend architecture for data-analytics features.</li>
+              <li>Owned a power-grid monitoring platform from a whiteboard design to sites in India, South Korea and Canada.</li>
+              <li>Full-stack product work in Angular and .NET Core, with device data over Modbus, IEC 61850 and SOAP.</li>
+              <li>When new sites went live with empty dashboards, traced it to hand-mapped signals and built a tool that generated the mapping for the team to approve.</li>
             </ul>
           </div>
         </li>
@@ -733,7 +754,7 @@
             <ul>
               <li>WPF desktop applications in C++ and C#.</li>
               <li>Integrated ML modules into energy-sector systems.</li>
-              <li>Interface work for electrical data visualisation tools.</li>
+              <li>Scrum Master for a team of six or more engineers.</li>
             </ul>
           </div>
         </li>
@@ -745,26 +766,44 @@
   <section id="stack" class="section section-stack">
     <div class="wrap">
       <div class="sec-head">
+        <span class="sec-kicker">What's in the pack</span>
         <h2 class="sec-title">Toolkit</h2>
-        <span class="sec-rule" aria-hidden="true"></span>
       </div>
 
       <div class="stack-grid">
         <div class="stack-col reveal">
-          <h3>Daily</h3>
-          <p>Python, PyTorch, Hugging Face, FastAPI, Postgres, Docker, Linux, Git, Claude Code.</p>
+          <h3>Daily carry</h3>
+          <p>Python, TypeScript, PyTorch, Hugging Face, FastAPI, React, Postgres, Docker, Linux, Git, Claude Code and Codex.</p>
         </div>
         <div class="stack-col reveal">
-          <h3>Research</h3>
+          <h3>For the long climbs</h3>
           <p>LoRA / PEFT, RAG and retrieval, sentence transformers, continual learning, LLM evaluation harnesses.</p>
         </div>
         <div class="stack-col reveal">
-          <h3>Still fluent</h3>
+          <h3>Old boots, still good</h3>
           <p>C++, C#, .NET Core, Angular, WPF. Seven years' worth, and it still shows up in how I build.</p>
         </div>
-        <div class="stack-col reveal">
-          <h3>Away from the desk</h3>
+        <div class="stack-col stack-off reveal">
+          <h3>Off the trail</h3>
           <p>Guitar and piano, table tennis, chess, running, hiking, a garden that mostly survives me.</p>
+          <ul class="hobbies" aria-hidden="true">
+            <li title="Piano"><svg viewBox="0 0 32 24"><rect x="1" y="3" width="30" height="18" rx="2"/><path d="M7 3v18M13 3v18M19 3v18M25 3v18"/><rect class="k" x="5" y="3" width="4" height="10"/><rect class="k" x="11" y="3" width="4" height="10"/><rect class="k" x="21" y="3" width="4" height="10"/></svg></li>
+            <li title="Guitar"><svg viewBox="0 0 32 24"><ellipse cx="9" cy="16" rx="6.2" ry="5" transform="rotate(-35 9 16)"/><ellipse cx="14.2" cy="11.4" rx="4.2" ry="3.6" transform="rotate(-35 14.2 11.4)"/><path d="M16.8 9.4L27 2.6M25.6 1.2l3.4 2.4"/><circle cx="9" cy="16" r="1.5"/></svg></li>
+            <li title="Table tennis"><svg viewBox="0 0 32 24"><ellipse cx="11" cy="9.5" rx="7.4" ry="7.8" transform="rotate(-20 11 9.5)"/><rect class="k" x="15.6" y="14.5" width="4.6" height="8.6" rx="1.8" transform="rotate(-38 17.9 18.8)"/><circle class="b" cx="26.5" cy="7" r="2.6"/><path d="M22.2 8.5l1.6-.6" stroke-dasharray="1.2 1.8"/></svg></li>
+            <li title="Chess"><svg viewBox="0 0 32 24"><circle cx="16" cy="6.5" r="3.4"/><path d="M12.4 11.4h7.2M13.6 11.4c0 4-2 5-3 9.6h11.2c-1-4.600-3-5.600-3-9.600M9.400 21h13.200"/></svg></li>
+            <li title="Running"><svg viewBox="0 0 32 24"><path d="M3 16c0-2 1.200-3.200 3.200-3.600L11 11.200l2.600 3.400h8c2.400 0 4.400 1.400 4.400 4V20H3z"/><path d="M3 20.600h24M11 11.200l1.200 2.600"/></svg></li>
+            <li title="Hiking"><svg viewBox="0 0 32 24"><path d="M2 21l9-15 5 8 4-5 10 12z"/><path d="M9 9l2 3 2-3"/></svg></li>
+          </ul>
+          <div class="garden" aria-hidden="true" title="The garden, mostly alive">
+            <svg viewBox="0 0 140 44">
+              <path class="soil" d="M0 40h140v4H0z"/>
+              <g class="plant p1"><path d="M14 40V26"/><path d="M14 30c-6 0-9-3-9-8 6 0 9 3 9 8z"/><path d="M14 27c6 0 9-3 9-8-6 0-9 3-9 8z"/></g>
+              <g class="plant p2"><path d="M42 40V20"/><path d="M42 26c-7 0-10-4-10-9 7 0 10 4 10 9z"/><path d="M42 22c7 0 10-4 10-9-7 0-10 4-10 9z"/></g>
+              <g class="plant p3"><path d="M70 40V16"/><path d="M70 24c-8 0-12-5-12-11 8 0 12 5 12 11z"/><path d="M70 19c8 0 12-5 12-11-8 0-12 5-12 11z"/><circle class="bloom" cx="70" cy="11" r="3.2"/></g>
+              <g class="plant p4"><path d="M98 40V24"/><path d="M98 29c-6 0-9-3-9-8 6 0 9 3 9 8z"/><path d="M98 26c6 0 9-3 9-8-6 0-9 3-9 8z"/></g>
+              <g class="plant p5 wilt"><path d="M126 40V28c0-3 3-5 6-5"/><path d="M132 23c3 1 5 4 4 7-3-1-5-4-4-7z"/></g>
+            </svg>
+          </div>
         </div>
       </div>
     </div>
@@ -773,8 +812,13 @@
   <!-- ══════════ Contact ══════════ -->
   <section id="contact" class="section section-contact">
     <div class="wrap contact-wrap">
-      <h2 class="contact-title">Say&nbsp;hello</h2>
-      <div class="contact-rule" aria-hidden="true"></div>
+      <svg class="fire" viewBox="0 0 120 120" aria-hidden="true">
+        <g class="logs"><rect x="22" y="98" width="76" height="9" rx="4.5" transform="rotate(-8 60 102)"/><rect x="22" y="98" width="76" height="9" rx="4.5" transform="rotate(8 60 102)"/></g>
+        <path class="flame f3" d="M60 96c-16-4-22-18-16-32 3 8 9 11 12 9-4-12 2-26 14-36 0 12 6 18 10 27 3-4 4-8 3-12 10 10 10 30-6 40-5 3-12 4-17 4z"/>
+        <path class="flame f2" d="M60 96c-10-3-13-12-9-21 3 5 7 6 9 5-2-8 2-15 9-21 0 8 4 11 6 17 5 8 1 18-15 20z"/>
+        <path class="flame f1" d="M60 96c-5-2-6-7-3-12 2 3 4 3 5 2-1-5 1-8 4-11 0 4 2 6 3 9 2 6-2 10-9 12z"/>
+      </svg>
+      <h2 class="contact-title">Say hello</h2>
       <p class="contact-note">
         Happy to talk about research collaborations, engineering problems that
         need a model in them, or anything in the projects above.
@@ -788,13 +832,14 @@
       </div>
     </div>
   </section>
+  </main>
 
   <footer class="footer">
-    <p>Vishal Banwari &middot; Kaiserslautern</p>
-    <p>Set in Archivo Black &amp; Newsreader &middot; © 2026</p>
+    <p>Made by hand in Kaiserslautern. <span class="foot-cairn">Leave a stone on the cairn if you passed by.</span></p>
+    <p>Set in Fraunces, Newsreader &amp; Caveat &middot; © 2026</p>
   </footer>
 
-  <script src="script.js?v=42"></script>
+  <script src="script.js?v=50"></script>
 
   <!-- Cloudflare Web Analytics: cookieless, stores no personal data, so no
        consent banner is required under GDPR/ePrivacy. Only reports from the
