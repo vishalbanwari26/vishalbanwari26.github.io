@@ -318,6 +318,7 @@ a.case-demo-frame:hover { border-color: var(--accent); transform: translateY(-2p
 .archive { padding-top: 1rem; }
 .archive-head { margin: 0 0 1.4rem; font: 600 1.7rem var(--f-display); letter-spacing: -.01em; }
 .archive-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.archive-group { margin: 2.2rem 0 .9rem; font: 500 .74rem var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); }
 .archive-row a { display: grid; align-content: start; gap: .35rem; height: 100%; padding: 1.15rem 1.3rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 22px 22px 22px 8px; transition: transform .3s var(--ease), border-color .2s, background-color .2s; }
 .archive-row a:hover { transform: translateY(-3px); border-color: var(--accent-2); background: var(--surface-2); }
 .archive-name { font: 600 1.18rem var(--f-display); }

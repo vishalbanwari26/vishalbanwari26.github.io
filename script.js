@@ -9,97 +9,213 @@ const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-/* Everything that isn't a full case study above. */
+/* Everything that isn't a full case study above, grouped. */
 const ARCHIVE = [
   {
-    name: 'ClusterDoctor',
-    year: '2026',
-    desc: 'Evidence-first root-cause analysis for AI inference apps and GPU fleets, on NVIDIA Nemotron through Nebius Token Factory. I wrote the tests down before running them, and one well-built call matched or beat a tool-using agent at about a tenth of the cost, so the agent is now the fallback. The GPU telemetry is simulated and labelled as such.',
-    url: 'https://github.com/vishalbanwari26/clusterdoctor',
+    group: 'Agents you can check',
+    items: [
+      {
+        name: 'run-inspector',
+        year: '2026',
+        desc: 'Shows every step of a long-running agent workflow and lets a person step in safely. Over 1,500 test runs with injected crashes and timeouts it booked nothing twice; the naive version did so 398 times.',
+        url: 'https://vishalbanwari.tech/run-inspector/',
+      },
+      {
+        name: 'pr-to-po',
+        year: '2026',
+        desc: 'Purchase requests in, purchase orders out. A model reads the free text, code decides, and a person sees only the unclear ones. Used without the checks, the same model output gives 8 wrong orders out of 12.',
+        url: 'https://vishalbanwari.tech/pr-to-po/',
+      },
+      {
+        name: 'auditfix',
+        year: '2026',
+        desc: 'Audits a database against a policy and proposes a SQL migration. Findings are checked against the policy text and migrations run in a sandbox first. I also tested the judge model itself on a public benchmark.',
+        url: 'https://github.com/vishalbanwari26/auditfix',
+      },
+      {
+        name: 'feedback-chain',
+        year: '2026',
+        desc: 'A small pilot on whether agents notice wrong feedback. Told it came from a human expert, they gave up a right answer in 44 of 60 cases. Told it came from another model, in 9 of 60.',
+        url: 'https://github.com/vishalbanwari26/feedback-chain',
+      },
+      {
+        name: 'proven-fixes',
+        year: '2026',
+        desc: 'Do notes from earlier runs help the next agent write firmware? With only the fixes that passed hidden tests, 12 of 12 runs passed, against 6 of 12 without notes.',
+        url: 'https://vishalbanwari.tech/proven-fixes/',
+      },
+      {
+        name: 'claim-check',
+        year: '2026',
+        desc: 'Pulls every factual claim out of an AI-written draft, checks it against confirmed facts, and stops for a person. Corrections are used in the next run.',
+        url: 'https://github.com/vishalbanwari26/claim-check',
+      },
+      {
+        name: 'bill-onboard',
+        year: '2026',
+        desc: 'A customer sends a photo of an energy bill, a model reads it, and code checks it. Temporal keeps the process open for days while the customer corrects what was flagged.',
+        url: 'https://github.com/vishalbanwari26/bill-onboard',
+      },
+      {
+        name: 'ClusterDoctor',
+        year: '2026',
+        desc: 'Evidence-first root-cause analysis for AI inference apps and GPU fleets, on NVIDIA Nemotron through Nebius Token Factory. I wrote the tests down before running them, and one well-built call matched or beat a tool-using agent at about a tenth of the cost, so the agent is now the fallback. The GPU telemetry is simulated and labelled as such.',
+        url: 'https://github.com/vishalbanwari26/clusterdoctor',
+      },
+      {
+        name: 'AI Ledger',
+        year: '2026',
+        desc: 'Asks whether AI spend paid off, with a 95% range on every return, and says so when the data cannot tell. Runs entirely in the browser.',
+        url: 'https://vishalbanwari.tech/ai-ledger/',
+      },
+      {
+        name: 'evalhouse',
+        year: '2026',
+        desc: 'An evaluation lab for an LLM order-triage agent on messy real-world input. Kotlin, Spark, Delta Lake, MLflow, Databricks and Groq.',
+        url: 'https://github.com/vishalbanwari26/evalhouse',
+      },
+      {
+        name: 'cdp-draft',
+        year: '2026',
+        desc: 'Drafts climate-disclosure answers from a company report. Every figure carries its quote and page, sums are checked in code, and missing evidence is stated instead of guessed.',
+        url: 'https://github.com/vishalbanwari26/cdp-draft',
+      },
+      {
+        name: 'DueDiligence',
+        year: '2026',
+        desc: 'Document intelligence for supply-chain compliance over 139 English and German documents: extraction, entity resolution, risk classification and RAG search, each stage measured on labelled data. A TF-IDF model beat few-shot prompting, 85.2% to 81.5%.',
+        url: 'https://github.com/vishalbanwari26/duediligence',
+      },
+      {
+        name: 'memlens',
+        year: '2026',
+        desc: 'See why a memory was or was not retrieved. It wraps a backend\'s own retrieval and reports the scores it computed, for mnemos, mem0 or plain pgvector.',
+        url: 'https://github.com/vishalbanwari26/memlens',
+      },
+      {
+        name: 'mcp-shop-agent',
+        year: '2026',
+        desc: 'An agent that takes real actions inside a business system over MCP. The server holds the credentials and enforces the rules, so the agent only ever sees tool names and JSON.',
+        url: 'https://github.com/vishalbanwari26/mcp-shop-agent',
+      },
+      {
+        name: 'Cortex',
+        year: '2026',
+        desc: 'A provider-agnostic orchestrator: a vision model for perception, multi-step planning, sub-agents, and a critic that triggers replanning when a step fails. Swap the model without touching the agent.',
+        url: 'https://github.com/vishalbanwari26/cortex',
+      },
+      {
+        name: 'mastra-memory-fidelity',
+        year: '2026',
+        desc: 'Does an agent\'s memory keep straight who said what? In 2 of 11 real sessions, Mastra\'s Observer wrote what the agent had found down as something the user said.',
+        url: 'https://github.com/vishalbanwari26/mastra-memory-fidelity',
+      },
+    ],
   },
   {
-    name: 'gridfeed',
-    year: '2026',
-    desc: 'Measurement integration for a grid digital twin. Two sensor vendors over MQTT, a device over IEC 104 with my own client, and CSV backfill, all into TimescaleDB and checked against a real SimBench grid model.',
-    url: 'https://github.com/vishalbanwari26/gridfeed',
+    group: 'Energy and industry',
+    items: [
+      {
+        name: 'second-plant',
+        year: '2026',
+        desc: 'Takes an agent from one plant to the next. A model proposes which tag means what, data checks catch wrong units and swapped columns, and an engineer approves. Without the checks, all 21 fault runs raised a false alarm.',
+        url: 'https://vishalbanwari.tech/second-plant/',
+      },
+      {
+        name: 'loadshift',
+        year: '2026',
+        desc: 'When should a flexible factory load run? Finds the cheapest slots in German day-ahead prices, updated every day. Built in about 30 minutes.',
+        url: 'https://vishalbanwari.tech/loadshift/',
+      },
+      {
+        name: 'gridfeed',
+        year: '2026',
+        desc: 'Measurement integration for a grid digital twin. Two sensor vendors over MQTT, a device over IEC 104 with my own client, and CSV backfill, all into TimescaleDB and checked against a real SimBench grid model.',
+        url: 'https://github.com/vishalbanwari26/gridfeed',
+      },
+      {
+        name: 'pvfleet',
+        year: '2026',
+        desc: 'A GraphQL API over solar fleet telemetry, TypeScript end to end. One dashboard query in 6 database queries instead of 95, and a cost budget that refuses expensive queries before they run.',
+        url: 'https://github.com/vishalbanwari26/pvfleet',
+      },
+    ],
   },
   {
-    name: 'cdp-draft',
-    year: '2026',
-    desc: 'Drafts climate-disclosure answers from a company report. Every figure carries its quote and page, sums are checked in code, and missing evidence is stated instead of guessed.',
-    url: 'https://github.com/vishalbanwari26/cdp-draft',
+    group: 'Learning, voice and developer tools',
+    items: [
+      {
+        name: 'Think First',
+        year: '2026',
+        desc: 'Interview prep that scrolls like Reels. Every card is one small problem, the answer shows only after you commit, and missed cards come back.',
+        url: 'https://vishalbanwari.tech/think-first/',
+      },
+      {
+        name: 'voice-coach',
+        year: '2026',
+        desc: 'A mock interviewer and a German tutor I can talk to like a phone call, and talk over. Installs on a phone from the browser.',
+        url: 'https://vishalbanwari.tech/voice-coach/',
+      },
+      {
+        name: 'deepdive',
+        year: '2026',
+        desc: 'Turns the repository you are in into a ten-minute project talk for a technical interview, with a source for every number.',
+        url: 'https://vishalbanwari.tech/deepdive/',
+      },
+      {
+        name: 'flowscope',
+        year: '2026',
+        desc: 'Explains how a Python or TypeScript project works on one page, made from what its tests actually run.',
+        url: 'https://vishalbanwari.tech/flowscope/',
+      },
+      {
+        name: 'Walkthrough',
+        year: '2026',
+        desc: 'A voice agent that gives a live product demo by operating a web app in a real browser. You can interrupt it, or break the app while it talks.',
+        url: 'https://github.com/vishalbanwari26/walkthrough',
+      },
+    ],
   },
   {
-    name: 'evalhouse',
-    year: '2026',
-    desc: 'An evaluation lab for an LLM order-triage agent on messy real-world input. Kotlin, Spark, Delta Lake, MLflow, Databricks and Groq.',
-    url: 'https://github.com/vishalbanwari26/evalhouse',
-  },
-  {
-    name: 'pvfleet',
-    year: '2026',
-    desc: 'A GraphQL API over solar fleet telemetry, TypeScript end to end. One dashboard query in 6 database queries instead of 95, and a cost budget that refuses expensive queries before they run.',
-    url: 'https://github.com/vishalbanwari26/pvfleet',
-  },
-  {
-    name: 'DueDiligence',
-    year: '2026',
-    desc: 'Document intelligence for supply-chain compliance over 139 English and German documents: extraction, entity resolution, risk classification and RAG search, each stage measured on labelled data. A TF-IDF model beat few-shot prompting, 85.2% to 81.5%.',
-    url: 'https://github.com/vishalbanwari26/duediligence',
-  },
-  {
-    name: 'Cortex',
-    year: '2026',
-    desc: 'A provider-agnostic orchestrator: a vision model for perception, multi-step planning, sub-agents, and a critic that triggers replanning when a step fails. Swap the model without touching the agent.',
-    url: 'https://github.com/vishalbanwari26/cortex',
-  },
-  {
-    name: 'memlens',
-    year: '2026',
-    desc: 'See why a memory was or was not retrieved. It wraps a backend\'s own retrieval and reports the scores it computed, for mnemos, mem0 or plain pgvector.',
-    url: 'https://github.com/vishalbanwari26/memlens',
-  },
-  {
-    name: 'mcp-shop-agent',
-    year: '2026',
-    desc: 'An agent that takes real actions inside a business system over MCP. The server holds the credentials and enforces the rules, so the agent only ever sees tool names and JSON.',
-    url: 'https://github.com/vishalbanwari26/mcp-shop-agent',
-  },
-  {
-    name: 'HILL Framework',
-    year: '2025',
-    desc: 'Human in the Latent Loop. Lets a person reshape latent representations during training through a distillation-inspired objective.',
-    url: 'https://www.arxiv.org/pdf/2505.06325',
-  },
-  {
-    name: 'Tasteful RAG',
-    year: '2024',
-    desc: 'Retrieval-augmented generation built for style transfer. An ensemble retriever pairs Chroma dense vectors with BM25, and style lives at the prompt layer rather than in the weights.',
-    url: 'https://github.com/vishalbanwari26/TASTEFUL_RAG',
-  },
-  {
-    name: 'Continual Video Anomaly Detection',
-    year: '2024',
-    desc: 'Continual learning on RGB frames of ATARI gameplay. Incremental updates that detect anomalous behaviour without catastrophic forgetting.',
-    url: 'https://github.com/vishalbanwari26/CLAD',
-  },
-  {
-    name: 'LLM Translation',
-    year: '2024',
-    desc: 'bloomz-3b fine-tuned for German to French translation with PEFT/LoRA, scored on BLEU and BERTScore, served through Gradio.',
-    url: 'https://github.com/vishalbanwari26/FineTuningLLMforLanguageTranslation',
-  },
-  {
-    name: 'RAG Bot Study',
-    year: '2024',
-    desc: 'Retrieval over academic PDFs. Upload papers, ask questions, generate MCQs, on local embeddings and Groq models.',
-    url: 'https://github.com/vishalbanwari26/RAG-BOT-STUDY',
-  },
-  {
-    name: 'Multi-Agent Meal Planner',
-    year: '2024',
-    desc: 'Agents that negotiate a daily meal plan against dietary preferences, nutritional targets and a budget.',
-    url: 'https://github.com/vishalbanwari26/MULTI-AGENT-MEAL-PLANNER',
+    group: 'Earlier',
+    items: [
+      {
+        name: 'HILL Framework',
+        year: '2025',
+        desc: 'Human in the Latent Loop. Lets a person reshape latent representations during training through a distillation-inspired objective.',
+        url: 'https://www.arxiv.org/pdf/2505.06325',
+      },
+      {
+        name: 'Tasteful RAG',
+        year: '2024',
+        desc: 'Retrieval-augmented generation built for style transfer. An ensemble retriever pairs Chroma dense vectors with BM25, and style lives at the prompt layer rather than in the weights.',
+        url: 'https://github.com/vishalbanwari26/TASTEFUL_RAG',
+      },
+      {
+        name: 'Continual Video Anomaly Detection',
+        year: '2024',
+        desc: 'Continual learning on RGB frames of ATARI gameplay. Incremental updates that detect anomalous behaviour without catastrophic forgetting.',
+        url: 'https://github.com/vishalbanwari26/CLAD',
+      },
+      {
+        name: 'LLM Translation',
+        year: '2024',
+        desc: 'bloomz-3b fine-tuned for German to French translation with PEFT/LoRA, scored on BLEU and BERTScore, served through Gradio.',
+        url: 'https://github.com/vishalbanwari26/FineTuningLLMforLanguageTranslation',
+      },
+      {
+        name: 'RAG Bot Study',
+        year: '2024',
+        desc: 'Retrieval over academic PDFs. Upload papers, ask questions, generate MCQs, on local embeddings and Groq models.',
+        url: 'https://github.com/vishalbanwari26/RAG-BOT-STUDY',
+      },
+      {
+        name: 'Multi-Agent Meal Planner',
+        year: '2024',
+        desc: 'Agents that negotiate a daily meal plan against dietary preferences, nutritional targets and a budget.',
+        url: 'https://github.com/vishalbanwari26/MULTI-AGENT-MEAL-PLANNER',
+      },
+    ],
   },
 ];
 
@@ -365,14 +481,17 @@ function initTrail() {
 function initArchive() {
   const list = $('#archiveList');
   if (!list) return;
-  list.innerHTML = ARCHIVE.map((p) => `
+  const row = (p) => `
     <li class="archive-row">
       <a href="${p.url}" target="_blank" rel="noopener">
         <span class="archive-year">${p.year} &nbsp;↗</span>
         <span class="archive-name">${p.name}</span>
         <span class="archive-desc">${p.desc}</span>
       </a>
-    </li>
+    </li>`;
+  list.innerHTML = ARCHIVE.map((g) => `
+    <h4 class="archive-group">${g.group}</h4>
+    <ul class="archive-list">${g.items.map(row).join('')}</ul>
   `).join('');
 }
 
@@ -383,7 +502,7 @@ function initReveal() {
   if (!('IntersectionObserver' in window)) { items.forEach((el) => el.classList.add('is-in')); return; }
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
   items.forEach((el) => io.observe(el));
 }
 

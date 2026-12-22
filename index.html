@@ -6,11 +6,18 @@
   <title>Vishal Banwari · AI &amp; Software Engineer</title>
   <meta name="description" content="Vishal Banwari. AI engineer and software engineer, MSc Computer Science at RPTU Kaiserslautern, research assistant at DFKI. Software systems, LLM agents with evaluation built in, human-in-the-loop training, and what AI systems cost to run." />
   <meta name="theme-color" content="#0c1311" />
+  <link rel="canonical" href="https://vishalbanwari.tech/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vishalbanwari.tech/" />
+  <meta property="og:title" content="Vishal Banwari · AI &amp; Software Engineer" />
+  <meta property="og:description" content="I build software systems, and the AI agents inside them." />
+  <meta property="og:image" content="https://vishalbanwari.tech/media/share.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="style.css?v=50" />
+  <link rel="stylesheet" href="style.css?v=51" />
 </head>
 <body>
   <a class="skip" href="#about">Skip to the content</a>
@@ -136,8 +143,8 @@
             I'm finishing an MSc in Computer Science at RPTU Kaiserslautern,
             specialising in Intelligent Systems (thesis graded 1.0), and I'm back at
             DFKI as a research assistant. Before that I spent six months at ABB,
-            where I owned retrieval, LLM extraction and evaluation for two
-            agentic diagnostic tools that engineers now use every day.
+            where I owned retrieval, LLM extraction and evaluation for the AI
+            tools engineers use to trace faults in network devices.
           </p>
           <p>
             The engineering years are the part I'd keep. Shipping software to
@@ -288,9 +295,150 @@
       </article>
 
       <!-- ── Case 02 ── -->
-      <article class="case reveal" id="mnemos">
+      <article class="case reveal" id="agent-diff">
         <header class="case-head">
           <span class="case-no">Waypoint 02</span>
+          <h3 class="case-title">agent-diff</h3>
+          <p class="case-hook">
+            Someone rewrites an agent's prompt. This shows what changes for users before it ships, not what changed in the text.
+          </p>
+        </header>
+
+        <figure class="case-demo">
+          <a class="case-demo-frame" href="https://vishalbanwari.tech/agent-diff/" target="_blank" rel="noopener" aria-label="Open the live demo">
+            <img class="case-demo-media" src="media/agent-diff-report.webp"
+                 width="1440" height="1000" loading="lazy" decoding="async"
+                 alt="A release report comparing two versions of a helpdesk agent over 30 conversations: 17 worse, 3 better, 10 the same. The open case shows the new version resetting a password without asking first, and the approve button stays disabled until a note is written." />
+          </a>
+          <figcaption>
+            <b>Live demo</b>
+            <span>A real run on invented data. The new version reads friendlier and resets passwords without asking.</span>
+            <a class="case-demo-full" href="https://vishalbanwari.tech/agent-diff/" target="_blank" rel="noopener">Open ↗</a>
+          </figcaption>
+        </figure>
+
+        <div class="case-body">
+          <div class="case-blocks">
+            <div class="case-block">
+              <h4>Problem</h4>
+              <p>
+                The person who approves a new agent version usually sees a text diff of the prompt. That says nothing about which answers and actions will be different tomorrow.
+              </p>
+            </div>
+            <div class="case-block">
+              <h4>Approach</h4>
+              <p>
+                It replays past conversations through both versions and shows only the cases that changed, side by side, with a reason for each. Nothing acts for real during a replay: a tool call is answered from what production recorded, and a new action is marked instead of run.
+              </p>
+              <p>
+                Code decides first and a judge model second. A new action can never pass as harmless, whatever the judge says. Approving a version with open cases needs a written note.
+              </p>
+            </div>
+            <div class="case-block">
+              <h4>Result</h4>
+              <p>
+                I planted the test myself: a “simplified” rewrite that quietly drops two safety rules, over 30 conversations. In the last run it flagged 9 of the 9 cases where the old version had followed a rule and the new one did not. It also flagged 6 of the 19 cases where I expected no change, and 3 of those turned out to be real changes I had not noticed making.
+              </p>
+            </div>
+          </div>
+
+          <aside class="case-side">
+            <div class="metric">
+              <span class="metric-val">9<span style="font-size:.5em"> of 9</span></span>
+              <span class="metric-cap">Planted regressions flagged<br /><span>one invented agent · 30 conversations</span></span>
+            </div>
+            <div class="lesson">
+              <h4>What it taught me</h4>
+              <p>
+                A strict replay is unfair to the new version. It searched with different words, got an error because nothing was recorded, and made up answers it would not have made up in production. Letting it look things up cut the false alarms from 12 to 5.
+              </p>
+            </div>
+            <dl class="case-meta">
+              <div><dt>Year</dt><dd>2026</dd></div>
+              <div><dt>Domain</dt><dd>Agent evaluation</dd></div>
+              <div><dt>Stack</dt><dd>TypeScript · Next.js · BullMQ · Postgres · Groq</dd></div>
+            </dl>
+            <div class="case-links">
+            <a class="case-link" href="https://vishalbanwari.tech/agent-diff/" target="_blank" rel="noopener">Live demo<span aria-hidden="true">↗</span></a>
+            <a class="case-link" href="https://github.com/vishalbanwari26/agent-diff" target="_blank" rel="noopener">Source<span aria-hidden="true">↗</span></a>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <!-- ── Case 03 ── -->
+      <article class="case reveal" id="calling-helga">
+        <header class="case-head">
+          <span class="case-no">Waypoint 03</span>
+          <h3 class="case-title">Calling Helga</h3>
+          <p class="case-hook">
+            A voice agent that phones a grid operator for an 11-digit number, and never saves one it heard only once. You play the clerk.
+          </p>
+        </header>
+
+        <figure class="case-demo">
+          <a class="case-demo-frame" href="https://vishalbanwari.tech/calling-helga/" target="_blank" rel="noopener" aria-label="Open the live demo">
+            <img class="case-demo-media" src="media/calling-helga.webp"
+                 width="1440" height="900" loading="lazy" decoding="async"
+                 alt="The Calling Helga page: a call transcript in German with English below, and a card showing the market-location number as it was first heard, not yet saved." />
+          </a>
+          <figcaption>
+            <b>Try to beat it</b>
+            <span>You are Helga. Get a digit wrong, say yes without listening, or refuse to talk to a computer. The small talk is scripted, the number checks are the real code.</span>
+            <a class="case-demo-full" href="https://vishalbanwari.tech/calling-helga/" target="_blank" rel="noopener">Open ↗</a>
+          </figcaption>
+        </figure>
+
+        <div class="case-body">
+          <div class="case-blocks">
+            <div class="case-block">
+              <h4>Problem</h4>
+              <p>
+                When an electricity sign-up gets stuck, somebody has to call the grid operator and ask for the right market-location number. Speech recognition mishears digits, and one wrong digit signs up the wrong flat.
+              </p>
+            </div>
+            <div class="case-block">
+              <h4>Approach</h4>
+              <p>
+                The model does the talking. Code handles every number: it needs 11 digits, a check digit that fits, the same number heard twice, and a yes to the read-back. If one of those is missing, a person takes over.
+              </p>
+            </div>
+            <div class="case-block">
+              <h4>Result</h4>
+              <p>
+                On twelve simulated calls about a number, the checked agent took the right step in 11 and left one to a person or a later call. The same model with only a prompt was right in 4 and took a wrong step in 6. Over 240 numbers sent through a simulated phone line, 58 were misheard, and the length and check digit caught all of them. Both sides of those calls are language models and the voices are synthetic, so this shows which check catches which mistake, not how a real call centre would go.
+              </p>
+            </div>
+          </div>
+
+          <aside class="case-side">
+            <div class="metric">
+              <span class="metric-val">0<span style="font-size:.5em"> of 12</span></span>
+              <span class="metric-cap">Wrong steps with the checks<br /><span>6 of 12 for the model alone</span></span>
+            </div>
+            <div class="lesson">
+              <h4>Where it can be beaten</h4>
+              <p>
+                If the clerk reads the same wrong number twice, confirms it, and the check digit happens to fit, the agent believes it. There is a test for that, and the page lets you try it. The operator's own written confirmation has to be the last check.
+              </p>
+            </div>
+            <dl class="case-meta">
+              <div><dt>Year</dt><dd>2026</dd></div>
+              <div><dt>Domain</dt><dd>Voice agents</dd></div>
+              <div><dt>Stack</dt><dd>TypeScript · Whisper · Groq · no framework</dd></div>
+            </dl>
+            <div class="case-links">
+            <a class="case-link" href="https://vishalbanwari.tech/calling-helga/" target="_blank" rel="noopener">Live demo<span aria-hidden="true">↗</span></a>
+            <a class="case-link" href="https://github.com/vishalbanwari26/calling-helga" target="_blank" rel="noopener">Source<span aria-hidden="true">↗</span></a>
+            </div>
+          </aside>
+        </div>
+      </article>
+
+      <!-- ── Case 04 ── -->
+      <article class="case reveal" id="mnemos">
+        <header class="case-head">
+          <span class="case-no">Waypoint 04</span>
           <h3 class="case-title">mnemos</h3>
           <p class="case-hook">
             Persistent memory for LLM agents, including the unglamorous half:
@@ -364,152 +512,6 @@
             <div class="case-links">
             <a class="case-link" href="https://vishalbanwari.tech/mnemos/" target="_blank" rel="noopener">Live demo<span aria-hidden="true">↗</span></a>
             <a class="case-link" href="https://github.com/vishalbanwari26/mnemos" target="_blank" rel="noopener">Source<span aria-hidden="true">↗</span></a>
-            </div>
-          </aside>
-        </div>
-      </article>
-
-      <!-- ── Case 03 ── -->
-      <article class="case reveal" id="ai-ledger">
-        <header class="case-head">
-          <span class="case-no">Waypoint 03</span>
-          <h3 class="case-title">AI Ledger</h3>
-          <p class="case-hook">
-            Most AI spend reports show what was spent. This one asks whether it
-            paid off, and says so when the data cannot tell.
-          </p>
-        </header>
-
-        <div class="case-body">
-          <div class="case-blocks">
-            <div class="case-block">
-              <h4>Problem</h4>
-              <p>
-                Companies pay for AI seats and tokens and are asked whether it
-                works. An honest answer needs cost joined with outcomes, a fair
-                comparison against people who did not adopt it, and a clear line
-                between what was measured and what was assumed.
-              </p>
-            </div>
-            <div class="case-block">
-              <h4>Approach</h4>
-              <p>
-                It joins per-employee AI cost with outcome data, compares each
-                person with their own earlier months, and subtracts what happened
-                to people who never adopted. Every return comes with a 95% range,
-                and a department whose range includes zero is labelled uncertain:
-                &ldquo;review&rdquo;, never &ldquo;restrict&rdquo;. It then simulates four budget policies on
-                the same data. Questions go to NVIDIA Nemotron on Nebius Token
-                Factory, as a tool-calling agent that calls the app's own maths and
-                never sees raw rows.
-              </p>
-            </div>
-            <div class="case-block">
-              <h4>Result</h4>
-              <p>
-                The demo runs entirely in the browser, with Python compiled to
-                WebAssembly, so there is no server to keep alive. Ask a question
-                with your own Token Factory key, or read answers recorded from
-                Nemotron 3 Ultra. An Evidence tab compares the estimate with nine
-                published studies, and every value says where it comes from:
-                measured, estimated, assumed or judgement. Built for the Nebius
-                and NVIDIA hackathon.
-              </p>
-            </div>
-          </div>
-
-          <aside class="case-side">
-            <div class="metric">
-              <span class="metric-val">180</span>
-              <span class="metric-cap">Assumption scenarios<br /><span>each decision is re-run in</span></span>
-            </div>
-            <div class="lesson">
-              <h4>A rule I did not bend</h4>
-              <p>
-                Results are shown for groups of ten or more. Nobody is named or
-                ranked, and a test fails if blaming words or employee IDs reach
-                the output.
-              </p>
-            </div>
-            <dl class="case-meta">
-              <div><dt>Year</dt><dd>2026</dd></div>
-              <div><dt>Domain</dt><dd>Applied AI</dd></div>
-              <div><dt>Stack</dt><dd>Python · NVIDIA Nemotron · Nebius Token Factory</dd></div>
-            </dl>
-            <div class="case-links">
-            <a class="case-link" href="https://vishalbanwari.tech/ai-ledger/" target="_blank" rel="noopener">Live demo<span aria-hidden="true">↗</span></a>
-            <a class="case-link" href="https://github.com/vishalbanwari26/ai-ledger" target="_blank" rel="noopener">Source<span aria-hidden="true">↗</span></a>
-            </div>
-          </aside>
-        </div>
-      </article>
-
-      <!-- ── Case 04 ── -->
-      <article class="case reveal" id="voice-coach">
-        <header class="case-head">
-          <span class="case-no">Waypoint 04</span>
-          <h3 class="case-title">voice-coach</h3>
-          <p class="case-hook">
-            A mock interviewer and a German tutor I can talk to like a phone
-            call, and talk over.
-          </p>
-        </header>
-
-        <div class="case-body">
-          <div class="case-blocks">
-            <div class="case-block">
-              <h4>Problem</h4>
-              <p>
-                Practising interviews and German out loud is hard to do alone.
-                Record-and-review tools give feedback afterwards, and the speech
-                models I tried kept misunderstanding my accent.
-              </p>
-            </div>
-            <div class="case-block">
-              <h4>Approach</h4>
-              <p>
-                A web app with no server of its own. The browser streams audio both
-                ways to Gemini Live, so you can interrupt the AI and it stops. Each
-                answer also goes to Whisper for an accurate transcript, and a
-                setting lets Whisper do the listening for accented speech: the phone
-                detects when I speak, Whisper writes it down, and the model answers
-                from that text. A text model writes the report at the end, with
-                scores and fixes for interviews, and corrections and new words for
-                German. Repeat mistakes are fed back into the next session.
-              </p>
-            </div>
-            <div class="case-block">
-              <h4>Result</h4>
-              <p>
-                It installs on an Android phone straight from the browser. Keys,
-                past sessions and German mistakes stay on the phone, and the hosting
-                is a static page. Whisper listening adds roughly half a second to a
-                second to each reply, which is the price of being understood.
-              </p>
-            </div>
-          </div>
-
-          <aside class="case-side">
-            <div class="metric">
-              <span class="metric-val">0.5<span style="font-size:.5em">s</span></span>
-              <span class="metric-cap">From talking over it to silence<br /><span>measured in a test</span></span>
-            </div>
-            <div class="lesson">
-              <h4>What it taught me</h4>
-              <p>
-                The first transcript I trusted was the live model's own, and in a
-                test it wrote my employer's name wrong. Checking it against Whisper
-                on the same audio is what led to the listening mode.
-              </p>
-            </div>
-            <dl class="case-meta">
-              <div><dt>Year</dt><dd>2026</dd></div>
-              <div><dt>Domain</dt><dd>Personal AI</dd></div>
-              <div><dt>Stack</dt><dd>JavaScript · Gemini Live · Whisper · Groq</dd></div>
-            </dl>
-            <div class="case-links">
-            <a class="case-link" href="https://vishalbanwari.tech/voice-coach/" target="_blank" rel="noopener">Open the app<span aria-hidden="true">↗</span></a>
-            <a class="case-link" href="https://github.com/vishalbanwari26/voice-coach" target="_blank" rel="noopener">Source<span aria-hidden="true">↗</span></a>
             </div>
           </aside>
         </div>
@@ -602,7 +604,7 @@
 
       <div class="archive reveal">
         <h3 class="archive-head">Other things I've built along the way</h3>
-        <ul class="archive-list" id="archiveList"></ul>
+        <div id="archiveList"></div>
       </div>
     </div>
   </section>
@@ -655,8 +657,8 @@
           <p class="paper-note">
             Human in the Latent Loop. Lets a person reshape latent representations
             during training through a distillation-inspired objective, rather than
-            only correcting the model's outputs afterwards. I helped run the user
-            study behind it.
+            only correcting the model's outputs afterwards. I developed the loss
+            method.
           </p>
           <p class="paper-tags">Human-in-the-loop · Latent space · Distillation</p>
         </li>
@@ -695,9 +697,8 @@
             </h3>
             <p class="role-where">Kaiserslautern, Germany</p>
             <ul>
-              <li>An evaluation harness that benchmarks autonomous agents on success, latency and cost.</li>
-              <li>Helped run the HILL user study, with 14 participants.</li>
-              <li>First author of PACE-HAR, on adding sensor domains to a model without changing what it learned.</li>
+              <li>Published PACE-HAR as first author: a model takes on new sensor domains and keeps the earlier ones exactly as they were.</li>
+              <li>Evaluate AI agents and language models on success, latency, energy and cost.</li>
             </ul>
           </div>
         </li>
@@ -710,9 +711,9 @@
             </h3>
             <p class="role-where">Mannheim, Germany</p>
             <ul>
-              <li>Owned retrieval, LLM structured extraction and evaluation for two agentic diagnostic tools, now in daily use.</li>
-              <li>Unified logs from around six formats into one structured record.</li>
-              <li>Ran the experiment that replaced whole-document prompts with similarity search: faster at the same quality, and the team adopted it.</li>
+              <li>Made AI answers faster at the same quality: I proposed similarity search instead of whole-document prompts, ran the experiment, and the team adopted it.</li>
+              <li>Turned hours of manual log work into seconds. A model writes the parsing pipeline once, code tests it, and Elasticsearch runs it.</li>
+              <li>Built one map of the network from several data sources, kept as versions, so a fault can be read on the network as it was at that moment.</li>
             </ul>
           </div>
         </li>
@@ -725,10 +726,8 @@
             </h3>
             <p class="role-where">Kaiserslautern, Germany</p>
             <ul>
-              <li>Python tooling for human-in-the-loop ML workflows.</li>
-              <li>Loss functions driven by real-time human feedback signals.</li>
-              <li>Visualisations for model confidence and embedding structure.</li>
-              <li>Energy and efficiency benchmarking of LLMs and agents.</li>
+              <li>Co-authored two papers on what language models and web agents cost to run, from an evaluation harness I built (AAAI Workshop, PerCom).</li>
+              <li>Developed the loss method for HILL, which lets a person guide a model while it trains (HHAI).</li>
             </ul>
           </div>
         </li>
@@ -739,9 +738,9 @@
             <h3>Senior Engineer <span class="at">·</span> Rugged Monitoring</h3>
             <p class="role-where">Hyderabad, India</p>
             <ul>
-              <li>Owned a power-grid monitoring platform from a whiteboard design to sites in India, South Korea and Canada.</li>
-              <li>Full-stack product work in Angular and .NET Core, with device data over Modbus, IEC 61850 and SOAP.</li>
-              <li>When new sites went live with empty dashboards, traced it to hand-mapped signals and built a tool that generated the mapping for the team to approve.</li>
+              <li>Led the analytics architecture of a power-grid monitoring platform, from a whiteboard design to sites in India, South Korea and Canada.</li>
+              <li>Ended empty dashboards at new sites: I traced them to hand-mapped signals and built a tool that proposes the mapping for the team to approve. It became the standard way to set up a site.</li>
+              <li>Kept it running: logs, alerts and production issues, in Angular and .NET Core, with device data over Modbus, IEC 61850 and SOAP.</li>
             </ul>
           </div>
         </li>
@@ -752,9 +751,9 @@
             <h3>Software Engineer <span class="at">·</span> Qualitrol</h3>
             <p class="role-where">Ahmedabad, India</p>
             <ul>
-              <li>WPF desktop applications in C++ and C#.</li>
-              <li>Integrated ML modules into energy-sector systems.</li>
-              <li>Scrum Master for a team of six or more engineers.</li>
+              <li>Shipped C++ and C# applications for monitoring hardware, in use at two sites in the UAE.</li>
+              <li>Added anomaly detection to the monitoring software.</li>
+              <li>Scrum Master for a team of six or more engineers for a time.</li>
             </ul>
           </div>
         </li>
@@ -828,7 +827,7 @@
         <a href="https://github.com/vishalbanwari26" target="_blank" rel="noopener">GitHub</a>
         <a href="https://www.linkedin.com/in/vishal-banwari-14b90910b/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://scholar.google.com/citations?user=D1CULb4AAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
-        <a href="https://arxiv.org/a/banwari_v_1" target="_blank" rel="noopener">arXiv</a>
+        <a href="https://arxiv.org/search/?query=Banwari%2C+Vishal&amp;searchtype=author" target="_blank" rel="noopener">arXiv</a>
       </div>
     </div>
   </section>
@@ -839,7 +838,7 @@
     <p>Set in Fraunces, Newsreader &amp; Caveat &middot; © 2026</p>
   </footer>
 
-  <script src="script.js?v=50"></script>
+  <script src="script.js?v=51"></script>
 
   <!-- Cloudflare Web Analytics: cookieless, stores no personal data, so no
        consent banner is required under GDPR/ePrivacy. Only reports from the
